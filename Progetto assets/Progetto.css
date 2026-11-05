@@ -15,9 +15,8 @@
     box-sizing: border-box;
 }
 
-/* Accessibilità: se nel sistema operativo è attivo "riduci movimento"
-   (c'è chi con le animazioni ha giramenti di testa) animazioni e transizioni
-   si spengono quasi del tutto. !important così niente lo può sovrascrivere */
+/* Se nel sistema è attivo "riduci movimento" animazioni e transizioni si spengono
+   !important così niente lo sovrascrive */
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -560,10 +559,7 @@ footer {
 
 /* ---- ANIMAZIONI E TRANSIZIONI ---- */
 
-/* 1. ENTRATA DEL TITOLO
-   Quando si apre la pagina il nome e il sottotitolo salgono dal basso e compaiono piano piano.
-   Animo solo opacity e transform, le proprietà più leggere per il browser.
-   both = prima di partire resta invisibile (0%), alla fine resta visibile (100%) */
+/* Il nome e il sottotitolo salgono dal basso e compaiono quando si apre la pagina */
 @keyframes entrata {
     0% {
         opacity: 0;
@@ -577,7 +573,7 @@ footer {
 }
 
 .image h1 {
-    animation: entrata 800ms ease-out both;
+    animation: entrata 800ms ease-out both; /*both: invisibile prima di partire e visibile alla fine*/
 }
 
 /* Il sottotitolo parte 300ms dopo il nome */
@@ -586,65 +582,61 @@ footer {
 }
 
 
-/* 2. TRANSIZIONI SUI LINK E SUI BOTTONI
-   Il cambio di colore al passaggio del mouse non è più brusco ma dura 200ms.
-   La transition sta sulla regola normale e non su :hover,
-   così è graduale sia quando entro sia quando esco col mouse */
+/* Il menu cambia colore piano piano e non di colpo.
+   La transition va qui e non su :hover così è graduale anche quando esco col mouse */
 .image a {
     transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 
+/* Link 'Vedi su GitHub', 'Repository su GitHub' e 'Tutti i progetti' */
 .dolce a,
 .repo,
 .tutti a {
     transition: color 200ms ease, border-color 200ms ease;
 }
 
+/* I bottoni 'Scrivimi' e 'Invia' */
 #sendForm,
 #apriModale {
     transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 
-/* Le icone social e il bottone "torna su" salgono di 3px */
+/* Le icone social e il bottone oro con la freccia */
 .social a,
 .torna-su {
     transition: background-color 200ms ease, color 200ms ease, transform 200ms ease-out;
 }
 
+/* Salgono di 3px al passaggio del mouse */
 .social a:hover,
 .torna-su:hover {
     transform: translateY(-3px);
 }
 
 
-/* 3. CARD DEI PROGETTI CHE SI SOLLEVANO
-   La card sale di 4px e l'ombra si allarga: sembra un piccolo effetto 3D.
-   translateY non sposta le card vicine (non tocca il layout) */
+/* Le card dei progetti */
 .dolce {
     transition: transform 200ms ease-out, box-shadow 200ms ease-out;
 }
 
+/* La card sale di 4px e l'ombra si allarga, sembra un piccolo effetto 3D */
 .dolce:hover {
-    transform: translateY(-4px);
+    transform: translateY(-4px); /*non sposta le card vicine*/
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
-
-/* 4. PILLOLE DELLE COMPETENZE
-   Al passaggio del mouse diventano un pelino più grandi (scale 1.05 = 105%) */
+/* Le pillole delle competenze */
 .pill {
     transition: transform 200ms ease-out, background-color 200ms ease;
 }
 
+/* Diventano un po' più grandi al passaggio del mouse */
 .pill:hover {
-    transform: scale(1.05);
+    transform: scale(1.05); /*1.05 = 105%*/
     background-color: hsl(45, 90%, 88%);
 }
 
-
-/* 5. ETICHETTA "NEW" CHE PULSA
-   0% grandezza normale, 50% più grande del 10%, 100% di nuovo normale.
-   infinite = si ripete sempre. È piccola quindi non disturba */
+/* L'etichetta 'NEW' pulsa: normale, più grande del 10%, di nuovo normale */
 @keyframes pulse {
     0% {
         transform: scale(1);
@@ -660,14 +652,11 @@ footer {
 }
 
 .new {
-    display: inline-block; /* transform non funziona su un elemento inline come lo span */
-    animation: pulse 1.5s ease-in-out infinite;
+    display: inline-block; /*sullo span inline transform non funziona*/
+    animation: pulse 1.5s ease-in-out infinite; /*infinite = si ripete sempre*/
 }
 
-
-/* 6. BORDO DELLA FOTO CHE CAMBIA COLORE
-   Il bordo passa piano piano dall'oro al blu.
-   alternate = va avanti e poi torna indietro (oro, blu, oro...) senza scatti */
+/* Il bordo della foto passa piano piano dall'oro al blu */
 @keyframes bordo-foto {
     0% {
         border-color: hsl(45, 90%, 60%);
@@ -679,7 +668,7 @@ footer {
 }
 
 .foto {
-    animation: bordo-foto 3s ease-in-out infinite alternate;
+    animation: bordo-foto 3s ease-in-out infinite alternate; /*alternate: va e torna (oro, blu, oro...)*/
 }
 
 
