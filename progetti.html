@@ -1,105 +1,50 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-bs-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio di Kledjan Lleshi</title>
+    <title>Progetti di Kledjan Lleshi</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
     <link rel="stylesheet" href="./Progetto assets/Progetto.css">
 </head>
 
+<body>
 
-<body class="corpo">
+    <nav class="navbar sticky-top barra">
+        <div class="container">
+            <a class="navbar-brand porta-tema" href="Progetto.html">
+                <i class="fa-solid fa-arrow-left me-2"></i>Torna al portfolio
+            </a>
+            <button type="button" class="interruttore" id="tema" aria-label="Cambia tema, chiaro o scuro">
+                <span class="pallina"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i></span>
+            </button>
+        </div>
+    </nav>
 
-    <header>
-        <section class="image">
-            <h1>Progetti</h1>
-            <p class="stud">Tutto quello che ho fatto questa settimana, nel dettaglio</p>
-            <nav class="gold">
-                <br>
-                <ul>
-                    <li><a href="Progetto.html"><i class="fa-solid fa-arrow-left"></i> Torna alla home</a></li>
-                </ul>
-            </nav>
-        </section>
-    </header>
-
-    <main class="schermo">
-
-        <article class="ricet">
-            <h2>Pagina ricetta</h2>
-            <p><b>Tecnologie:</b> HTML5, CSS3, Git</p>
-            <p>Una pagina con una ricetta di cucina, per allenarmi con il markup semantico: titolo, lista degli
-                ingredienti e procedimento.</p>
-            <p><b>Cosa ho imparato:</b> scegliere il tag in base al significato del contenuto e non a come appare.</p>
-
-            <h3>Pancake agli albumi</h3>
-            <h4>Ingredienti</h4>
-            <ul class="lista">
-                <li>Albumi 3</li>
-                <li>Latte 140 g</li>
-                <li>Olio di semi 20 g</li>
-                <li>Sale 1 pizzico</li>
-                <li>Farina 00 150 g</li>
-                <li>Zucchero 20 g</li>
-                <li>Lievito in polvere per dolci 5 g</li>
-                <li>Olio extravergine d'oliva q.b.</li>
-            </ul>
-            <p>Per fare 12-15 <b>pancake agli albumi</b>, monta gli albumi con lo zucchero usando le fruste elettriche.
-                Quando sono a neve, aggiungi il sale, la farina setacciata e l'olio di semi. Mescola fino a ottenere una
-                pastella densa, poi versa il latte a filo tenendo le fruste in azione. Quando il latte è assorbito,
-                setaccia anche il lievito e mescola un'ultima volta.</p>
-            <p>Scalda una padella antiaderente con un filo d'olio e togli l'eccesso con la carta da cucina. Versa un
-                mestolo di impasto al centro e cuoci a fuoco moderato per circa 2 minuti, finché compaiono le bollicine.
-                Gira e cuoci altri 2 minuti, fino a doratura. Continua così con tutto l'impasto, impilando i pancake su
-                un piatto. Servili con sciroppo d'acero, miele o frutta fresca.</p>
-            <a class="git" href="https://github.com/Kledjan00"><i class="fa-brands fa-github"></i> Repository su
-                GitHub</a>
-        </article>
-
-        <article class="card">
-            <h2>Card di presentazione</h2>
-            <p><b>Tecnologie:</b> HTML5, CSS3</p>
-            <p>Un biglietto da visita digitale: <b>Kledjan Lleshi</b>, studente Full Stack, con i link ai miei profili.
-            </p>
-            <ul>
-                <li>GitHub: <a href="https://github.com/Kledjan00" target="_blank">KledjanGithub</a></li>
-                <li>LinkedIn: <a href="#">KledjanLinkedIN</a></li>
-                <li>Social: <a href="https://www.instagram.com/kledjanlleshii"
-                        target="_blank">Instagram</a></li>
-            </ul>
-            <p><b>Cosa ho imparato:</b> link esterni con <code>target="_blank"</code> e come organizzare le informazioni
-                in poco spazio.</p>
-            <a class="repo" href="https://github.com/Kledjan00" target="_blank"><i class="fa-brands fa-github"></i>
-                Repository su GitHub</a>
-        </article>
-
-        <article class="card">
-            <h2>Portfolio personale</h2>
-            <p><b>Tecnologie:</b> HTML5, CSS3, Google Fonts, Font Awesome, Git, GitHub Pages</p>
-            <p>La pagina che stai guardando. Sono partito dal solo HTML, poi ho aggiunto il CSS un pezzo alla volta e
-                alla fine l'ho pubblicata online.</p>
-            <p><b>Cosa ho imparato:</b> pensare prima alla struttura dei contenuti e poi al design, e fare commit
-                chiari.</p>
-            <a class="repo" href="https://github.com/Kledjan00" target="_blank"><i class="fa-brands fa-github"></i>
-                Repository su GitHub</a>
-        </article>
-
+    <main class="sezione">
+        <div class="container stretto">
+            <h1>Tutti i progetti</h1>
+            <p class="guida">Cosa ho fatto ogni settimana e cosa mi ha lasciato. Apri una riga per leggere.</p>
+            <div class="accordion" id="elenco"></div>
+        </div>
     </main>
 
-    <footer>
-        <div class="social">
-            <a href="https://github.com/Kledjan00" target="_blank" aria-label="GitHub"><i
+    <footer class="fondo">
+        <div class="container">
+            <a href="https://github.com/Kledjan00" target="_blank" rel="noreferrer" aria-label="GitHub"><i
                     class="fa-brands fa-github"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="#" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-            <a href="#" aria-label="Sito"><i class="fa-solid fa-globe"></i></a>
+            <a href="https://www.instagram.com/kledjanlleshii" target="_blank" rel="noreferrer"
+                aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <p>© <span class="anno">2026</span> Kledjan Lleshi</p>
         </div>
-        <p class="fondo">© Kledjan Lleshi 2026 - fatto a mano durante la prima settimana di Epicode</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./Progetto assets/Progetto.js"></script>
 </body>
 
 </html>

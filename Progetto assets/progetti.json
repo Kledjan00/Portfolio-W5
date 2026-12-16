@@ -1,0 +1,112 @@
+[
+  {
+    "settimana": 1,
+    "titolo": "Il mio primo portfolio",
+    "tipo": "Progetto settimanale",
+    "descrizione": "La prima versione di questo sito, fatta solo con HTML e CSS.",
+    "imparato": "Scegliere i tag in base al significato del contenuto e pensare prima alla struttura, poi al design.",
+    "tecnologie": ["HTML5", "CSS3", "Git"],
+    "filtri": "html",
+    "immagine": "settimana-01.jpg",
+    "github": "https://github.com/Kledjan00/Progetto-Settimanale-1"
+  },
+  {
+    "settimana": 2,
+    "titolo": "Negozio in stile Amazon",
+    "tipo": "Progetto settimanale",
+    "descrizione": "Una homepage in stile Amazon e una pagina prodotti generata da JavaScript.",
+    "imparato": "Array di oggetti, funzioni e le prime tabelle create con il DOM.",
+    "tecnologie": ["HTML5", "CSS3", "JavaScript"],
+    "filtri": "html javascript",
+    "immagine": "settimana-02.jpg",
+    "github": "https://github.com/Kledjan00/Progetto-Settimanale-2"
+  },
+  {
+    "settimana": 3,
+    "titolo": "Le mie serie TV",
+    "tipo": "Progetto settimanale",
+    "descrizione": "Per segnare le serie viste e da vedere, dare da 1 a 5 stelle, cercare e filtrare.",
+    "imparato": "Lo schema stato, render, eventi: cambio i dati e ridisegno la pagina.",
+    "tecnologie": ["JavaScript", "DOM", "Eventi"],
+    "filtri": "html javascript",
+    "immagine": "settimana-03.jpg",
+    "github": "https://github.com/Kledjan00/Progetto-Settimanale-3"
+  },
+  {
+    "settimana": 4,
+    "titolo": "Quiz App",
+    "tipo": "Build Week",
+    "descrizione": "La prima Build Week di gruppo: un quiz con domande, punteggio e risultato finale.",
+    "imparato": "Lavorare in squadra sullo stesso codice e costruire le schermate con JavaScript.",
+    "tecnologie": ["JavaScript", "DOM", "Lavoro di gruppo"],
+    "filtri": "javascript gruppo",
+    "immagine": "settimana-04.jpg",
+    "github": "https://github.com/gianlucalucaluca/progetto-buildweek1-team2"
+  },
+  {
+    "settimana": 5,
+    "titolo": "Bloom, studio di design",
+    "tipo": "Progetto settimanale",
+    "descrizione": "Il sito di uno studio creativo, adatto al telefono e con tema chiaro e scuro.",
+    "imparato": "Layout responsive, posizionamento, transizioni e animazioni CSS.",
+    "tecnologie": ["HTML5", "CSS3", "JavaScript"],
+    "filtri": "html javascript",
+    "immagine": "settimana-05.jpg",
+    "github": "https://github.com/Kledjan00/Progetto-Settimanale-5"
+  },
+  {
+    "settimana": 6,
+    "titolo": "Atelier, studio di architettura",
+    "tipo": "Progetto settimanale",
+    "descrizione": "Navbar, card dei servizi, modale con il form dei contatti e tema chiaro e scuro.",
+    "imparato": "La griglia e i componenti di Bootstrap, personalizzati con SCSS.",
+    "tecnologie": ["Bootstrap", "SCSS", "JavaScript"],
+    "filtri": "html javascript bootstrap",
+    "immagine": "settimana-06.jpg",
+    "github": "https://github.com/Kledjan00/Progetto-Settimanale-6"
+  },
+  {
+    "settimana": 7,
+    "titolo": "SportsHub",
+    "tipo": "Progetto settimanale",
+    "descrizione": "Cerchi squadre di calcio, basket e football, salvi le preferite e vedi le partite.",
+    "imparato": "Classi, chiamate fetch a un'API vera, async e await, salvataggio nel browser.",
+    "tecnologie": ["JavaScript", "API REST", "Bootstrap"],
+    "filtri": "javascript bootstrap api",
+    "immagine": "settimana-07.jpg",
+    "github": "https://github.com/Kledjan00/Progetto-Settimanale-7"
+  },
+  {
+    "settimana": 8,
+    "titolo": "EpiTunes",
+    "tipo": "Build Week",
+    "descrizione": "Web app musicale in squadra di cinque: ricerca, player, playlist, preferiti e login.",
+    "imparato": "Il mio ruolo: gestire Git e Live Share e scrivere JavaScript insieme al gruppo.",
+    "tecnologie": ["JavaScript", "Bootstrap", "API iTunes", "Git"],
+    "filtri": "javascript bootstrap api gruppo",
+    "immagine": "settimana-08.jpg",
+    "github": "https://github.com/Kledjan00/Build-Week-2"
+  },
+  {
+    "settimana": 9,
+    "titolo": "Netflix in React",
+    "tipo": "Progetto settimanale",
+    "descrizione": "Un clone di studio della home di Netflix, con ricerca, carosello e recensioni.",
+    "imparato": "Componenti, props e state, form controllati e dati presi da due API.",
+    "tecnologie": ["React", "React-Bootstrap", "Vite"],
+    "filtri": "react bootstrap api",
+    "immagine": "settimana-09.jpg",
+    "github": "https://github.com/Kledjan00/Progetto-Settimanale-9"
+  },
+  {
+    "settimana": 10,
+    "titolo": "App Meteo",
+    "tipo": "Progetto settimanale",
+    "descrizione": "Il meteo di qualsiasi città, con previsioni, grafico, preferiti e sfondo che cambia.",
+    "imparato": "Hooks, React Router e la gestione di errori e richieste annullate.",
+    "tecnologie": ["React", "React Router", "Recharts"],
+    "filtri": "react bootstrap api",
+    "immagine": "settimana-10.jpg",
+    "github": "https://github.com/Kledjan00/Progetto-Settimanale-10"
+  }
+]

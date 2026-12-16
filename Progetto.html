@@ -1,188 +1,427 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-bs-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio di Kledjan Lleshi</title>
+    <title>Kledjan Lleshi, sviluppatore frontend in formazione</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
     <link rel="stylesheet" href="./Progetto assets/Progetto.css">
 </head>
 
+<body>
 
-<body class="corpo">
+    <nav class="navbar navbar-expand-lg sticky-top barra">
+        <div class="container">
+            <a class="navbar-brand" href="#inizio">Kledjan Lleshi</a>
 
-    <header>
-        <section class="image">
-            <h1 id="Kledjan-Lleshi">Kledjan Lleshi</h1>
-            <p class="stud">Studente Full Stack in formazione su Epicode 2026</p>
-            <nav class="gold">
-                <br>
-                <ul>
-                    <li><a href="#Chi-sono"><i class="fa-solid fa-user"></i> Chi sono</a></li>
-                    <li><a href="#Competenze"><i class="fa-solid fa-gear"></i> Competenze</a></li>
-                    <li><a href="#Esperienze"><i class="fa-solid fa-briefcase"></i> Esperienze</a></li>
-                    <li><a href="#Progetti"><i class="fa-solid fa-folder-open"></i> Progetti</a></li>
-                    <li><a href="#Contatti"><i class="fa-solid fa-envelope"></i> Contatti</a></li>
+            <!-- l'interruttore della luce: tema chiaro e scuro -->
+            <button type="button" class="interruttore order-lg-last ms-auto ms-lg-3" id="tema"
+                aria-label="Cambia tema, chiaro o scuro">
+                <span class="pallina"><i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i></span>
+            </button>
+
+            <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Apri il menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#chi-sono">Chi sono</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#competenze">Competenze</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#progetti">Progetti</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#percorso">Percorso</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contatti">Contatti</a></li>
                 </ul>
-            </nav>
-        </section>
+            </div>
+        </div>
+    </nav>
+
+    <header class="copertina" id="inizio">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h1>Kledjan Lleshi</h1>
+                    <p class="attacco">Dall'elettrotecnica al frontend. Studio Full Stack in Epicode, vivo in Toscana e
+                        cerco il mio primo lavoro da sviluppatore.</p>
+                    <p class="pronuncia">Si scrive con la J, si pronuncia «Kledian».</p>
+                    <a class="btn btn-oro me-2 mb-2" href="#progetti">Guarda i progetti</a>
+                    <button type="button" class="btn btn-outline-light mb-2" data-bs-toggle="modal"
+                        data-bs-target="#carta">
+                        <i class="fa-solid fa-id-card me-1"></i> Apri la mia carta
+                    </button>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <!-- col mouse la cornice si allarga e mostra la foto intera -->
+                    <div class="ritratto">
+                        <div class="cornice">
+                            <img src="./Progetto assets/kledi.jpg" alt="Foto di Kledjan">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <main class="schermo">
+    <main>
 
-        <section class="presentazione">
-            <h2 id="Chi-sono">Chi sono</h2>
-            <div class="chi">
-                <div class="foto"></div>
-                <div class="testo">
-                    <p>Mi chiamo Kledjan e sto imparando a programmare con <b>Epicode</b>. Ogni giorno aggiungo qualcosa a
-                        questa pagina. Mi piace stare in mezzo alla gente, quindi lavorare in gruppo mi viene naturale. Mi
-                        appassiona la tecnologia e, quando posso, mi tengo in forma.</p>
-                    <p>Vivo in Toscana. Vengo da una formazione in <i>Elettrotecnica</i> e ora sto cambiando strada: cerco un
-                        primo ruolo da sviluppatore Frontend.</p>
+        <section class="sezione" id="chi-sono">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <h2>Chi sono</h2>
+                        <p>Mi chiamo Kledjan. Ho una formazione in <b>Elettrotecnica</b> al Marchi-Forti, dal 2022 al
+                            2025 ho lavorato come libero professionista (K&amp;L) e nel 2026 ho cambiato strada: ora
+                            studio da sviluppatore Full Stack con <b>Epicode</b>.</p>
+                        <p>Mi piace stare in mezzo alla gente, quindi lavorare in gruppo mi viene naturale. Nella
+                            seconda Build Week, in una squadra di cinque, mi sono occupato di Git, di Live Share e di
+                            JavaScript.</p>
+                        <p>Mi appassiona la tecnologia e, quando posso, mi tengo in forma. Cerco un primo ruolo da
+                            sviluppatore <b>Frontend</b> dove continuare a imparare.</p>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="riquadro">
+                            <h3>Lingue</h3>
+
+                            <p class="lingua">Italiano <b>madrelingua, C2</b></p>
+                            <ul class="livelli" aria-label="Italiano, madrelingua, livello C2">
+                                <li class="pieno">A1</li>
+                                <li class="pieno">A2</li>
+                                <li class="pieno">B1</li>
+                                <li class="pieno">B2</li>
+                                <li class="pieno">C1</li>
+                                <li class="pieno">C2</li>
+                            </ul>
+
+                            <p class="lingua">Inglese <b>B2</b></p>
+                            <ul class="livelli" aria-label="Inglese, livello B2 su C2">
+                                <li class="pieno">A1</li>
+                                <li class="pieno">A2</li>
+                                <li class="pieno">B1</li>
+                                <li class="pieno">B2</li>
+                                <li>C1</li>
+                                <li>C2</li>
+                            </ul>
+
+                            <p class="lingua">Albanese <b>C1</b></p>
+                            <ul class="livelli" aria-label="Albanese, livello C1 su C2">
+                                <li class="pieno">A1</li>
+                                <li class="pieno">A2</li>
+                                <li class="pieno">B1</li>
+                                <li class="pieno">B2</li>
+                                <li class="pieno">C1</li>
+                                <li>C2</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <nav><a href="#Kledjan-Lleshi">Torna in cima</a></nav>
         </section>
 
-        <section class="compet">
-            <h2 id="Competenze">Competenze</h2>
-            <p>Quello che so fare meglio dopo la prima settimana di corso.</p>
-            <ul class="pills">
-                <li class="pill"><i class="fa-brands fa-html5"></i> HTML5 semantico</li>
-                <li class="pill"><i class="fa-brands fa-css3-alt"></i> CSS3</li>
-                <li class="pill"><i class="fa-brands fa-git-alt"></i> Git e GitHub</li>
-                <li class="pill"><i class="fa-solid fa-terminal"></i> Linea di comando</li>
-                <li class="pill"><i class="fa-brands fa-markdown"></i> Markdown</li>
-            </ul>
-            <nav><a href="#Kledjan-Lleshi">Torna in cima</a></nav>
-        </section>
+        <section class="sezione alternata" id="competenze">
+            <div class="container">
+                <h2>Competenze</h2>
+                <p class="guida">Quello che ho studiato e usato nei progetti, dalla prima settimana a oggi.</p>
 
-        <section class="exp">
-            <h2 id="Esperienze">Esperienze</h2>
-            <p>Il mio percorso fin qui, tra scuola e lavoro.</p>
-            <div class="table-wrapper">
-                <table class="tab">
-                    <caption>Esperienze lavorative e formative</caption>
-                    <thead>
-                        <tr>
-                            <th>Anno</th>
-                            <th>Ruolo</th>
-                            <th>Azienda / Scuola</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>2026</td>
-                            <td>Studente Full Stack</td>
-                            <td>Epicode</td>
-                        </tr>
-                        <tr>
-                            <td>2022-2025</td>
-                            <td>Libero professionista</td>
-                            <td>K&L</td>
-                        </tr>
-                        <tr>
-                            <td>2017-2022</td>
-                            <td>Studente di Elettrotecnica</td>
-                            <td>Marchi-Forti</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="row g-4">
+                    <div class="col-md-6 col-xl-3">
+                        <div class="riquadro h-100">
+                            <i class="fa-solid fa-pen-ruler icona"></i>
+                            <h3>Struttura e stile</h3>
+                            <ul class="etichette">
+                                <li>HTML5 semantico</li>
+                                <li>CSS3</li>
+                                <li>Responsive</li>
+                                <li>Flexbox</li>
+                                <li>Animazioni</li>
+                                <li>Bootstrap 5</li>
+                                <li>SASS</li>
+                                <li>Accessibilità</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-3">
+                        <div class="riquadro h-100">
+                            <i class="fa-brands fa-js icona"></i>
+                            <h3>JavaScript</h3>
+                            <ul class="etichette">
+                                <li>ES6+</li>
+                                <li>DOM ed eventi</li>
+                                <li>Metodi degli array</li>
+                                <li>Classi</li>
+                                <li>fetch e async/await</li>
+                                <li>API REST e JSON</li>
+                                <li>localStorage</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-3">
+                        <div class="riquadro h-100">
+                            <i class="fa-brands fa-react icona"></i>
+                            <h3>React</h3>
+                            <ul class="etichette">
+                                <li>Componenti e props</li>
+                                <li>State e hooks</li>
+                                <li>Form controllati</li>
+                                <li>React Router</li>
+                                <li>React-Bootstrap</li>
+                                <li>Test con Vitest</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-3">
+                        <div class="riquadro h-100">
+                            <i class="fa-solid fa-screwdriver-wrench icona"></i>
+                            <h3>Strumenti</h3>
+                            <ul class="etichette">
+                                <li>Git e GitHub</li>
+                                <li>VS Code</li>
+                                <li>Terminale</li>
+                                <li>npm e Vite</li>
+                                <li>DevTools</li>
+                                <li>JSON Server</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="studio mt-4"><i class="fa-solid fa-book-open me-2"></i>Sto studiando adesso: Redux Toolkit,
+                    RTK Query e TypeScript.</p>
             </div>
-            <nav><a href="#Kledjan-Lleshi">Torna in cima</a></nav>
         </section>
 
-        <section class="project">
-            <h2 id="Progetti">Progetti</h2>
-            <p>Gli esercizi di questa settimana. Ogni card porta al mio GitHub.</p>
+        <section class="sezione" id="progetti">
+            <div class="container">
+                <h2>Progetti</h2>
+                <p class="guida">Dieci settimane, dieci progetti. Scorrono da soli: passa sopra con il mouse per fermarli
+                    e scegliere.</p>
 
-            <div class="griglia">
-                <div class="dolce">
-                    <h3>Pagina ricetta <span class="new">NEW</span></h3>
-                    <p>Titolo, ingredienti e procedimento di una ricetta. Ci ho fatto pratica con i tag semantici.</p>
-                    <a href="https://github.com/Kledjan00"><i class="fa-brands fa-github"></i>
-                        Vedi su GitHub</a>
+                <div class="filtri" role="group" aria-label="Filtra i progetti">
+                    <button type="button" class="filtro attivo" data-filtro="tutti">Tutti</button>
+                    <button type="button" class="filtro" data-filtro="html">HTML e CSS</button>
+                    <button type="button" class="filtro" data-filtro="javascript">JavaScript</button>
+                    <button type="button" class="filtro" data-filtro="bootstrap">Bootstrap</button>
+                    <button type="button" class="filtro" data-filtro="react">React</button>
+                    <button type="button" class="filtro" data-filtro="api">Con API</button>
+                    <button type="button" class="filtro" data-filtro="gruppo">In gruppo</button>
                 </div>
 
-                <div class="dolce card">
-                    <h3>Card di presentazione</h3>
-                    <p>Un piccolo biglietto da visita con nome, ruolo e link ai social. Qui ho provato link e liste.</p>
-                    <a href="https://github.com/Kledjan00" target="_blank"><i class="fa-brands fa-github"></i>
-                        Vedi su GitHub</a>
-                </div>
-
-                <div class="dolce">
-                    <h3>Portfolio personale</h3>
-                    <p>Questa pagina: partita dall'HTML puro, poi lo stile con il CSS, infine pubblicata su GitHub Pages.
-                    </p>
-                    <a href="https://github.com/Kledjan00" target="_blank"><i class="fa-brands fa-github"></i>
-                        Vedi su GitHub</a>
-                </div>
+                <div class="settimane" id="settimane" aria-label="Salta a una settimana"></div>
             </div>
 
-            <nav class="tutti"><a href="progetti.html"><i class="fa-solid fa-arrow-right"></i> Tutti i progetti in
-                    dettaglio</a></nav>
+            <!-- la striscia che scorre da sola: le schede le crea il JavaScript -->
+            <div class="container">
+                <div class="striscia" id="striscia"></div>
+
+                <a class="btn btn-contorno porta-tema" href="progetti.html">Tutti i progetti in dettaglio</a>
+                <a class="btn btn-link" href="https://github.com/Kledjan00" target="_blank" rel="noreferrer">
+                    <i class="fa-brands fa-github me-1"></i> Il mio GitHub
+                </a>
+            </div>
         </section>
 
-        <section class="cont">
-            <h2 id="Contatti">Contattami</h2>
-            <p>Scrivimi dal form: ti rispondo entro 24 ore.</p>
-            <button type="button" id="apriModale"><i class="fa-solid fa-envelope"></i> Scrivimi</button>
-            <div id="riepilogo"></div>
+        <section class="sezione alternata" id="percorso">
+            <div class="container">
+                <h2>Percorso</h2>
+
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <!-- il filo: l'ultima lampadina è accesa -->
+                        <ol class="filo">
+                            <li>
+                                <h3>Studente di Elettrotecnica</h3>
+                                <p>Marchi-Forti, 2017-2022</p>
+                            </li>
+                            <li>
+                                <h3>Libero professionista</h3>
+                                <p>K&amp;L, 2022-2025</p>
+                            </li>
+                            <li class="acceso">
+                                <h3>Studente Full Stack</h3>
+                                <p>Epicode, 2026. In corso.</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="accordion" id="mesi">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#basi">Le basi, settimane 1-4</button>
+                                </h3>
+                                <div id="basi" class="accordion-collapse collapse" data-bs-parent="#mesi">
+                                    <div class="accordion-body">HTML, CSS e Git. Poi JavaScript: variabili, array,
+                                        funzioni, DOM ed eventi. Infine la prima Build Week.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#avanti">Design e dati, settimane 5-8</button>
+                                </h3>
+                                <div id="avanti" class="accordion-collapse collapse" data-bs-parent="#mesi">
+                                    <div class="accordion-body">UX e UI, posizionamento, Flexbox e animazioni.
+                                        Bootstrap e SASS. Classi, fetch, API e login. Poi EpiTunes.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#react">React, settimane 9-11</button>
+                                </h3>
+                                <div id="react" class="accordion-collapse collapse show" data-bs-parent="#mesi">
+                                    <div class="accordion-body">Componenti, props, state e form. Hooks, React Router
+                                        e test. In questi giorni Redux e TypeScript.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sezione" id="contatti">
+            <div class="container">
+                <div class="riquadro contatto">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-8">
+                            <h2>Contattami</h2>
+                            <p class="mb-0">Hai una posizione da junior, un progetto o una domanda? Scrivimi.</p>
+                        </div>
+                        <div class="col-lg-4 text-lg-end">
+                            <button type="button" class="btn btn-oro" data-bs-toggle="modal" data-bs-target="#scrivimi">
+                                <i class="fa-solid fa-envelope me-1"></i> Scrivimi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
     </main>
 
-    <footer>
-        <div class="social">
-            <a href="https://github.com/Kledjan00" target="_blank" aria-label="GitHub"><i
+    <footer class="fondo">
+        <div class="container">
+            <a href="https://github.com/Kledjan00" target="_blank" rel="noreferrer" aria-label="GitHub"><i
                     class="fa-brands fa-github"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="#Contatti" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-            <a href="#" aria-label="Sito"><i class="fa-solid fa-globe"></i></a>
+            <a href="https://www.instagram.com/kledjanlleshii" target="_blank" rel="noreferrer"
+                aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="d-none" id="linkedin" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i
+                    class="fa-brands fa-linkedin"></i></a>
+            <a href="#inizio" aria-label="Torna in cima"><i class="fa-solid fa-arrow-up"></i></a>
+            <p>© <span class="anno">2026</span> Kledjan Lleshi. Fatto con HTML, CSS, Bootstrap e JavaScript.</p>
         </div>
-        <p class="fondo">© Kledjan Lleshi 2026 - fatto a mano durante la prima settimana di Epicode</p>
     </footer>
 
-    <a href="#Kledjan-Lleshi" class="torna-su" aria-label="Torna in cima"><i class="fa-solid fa-arrow-up"></i></a>
+    <!-- MODALE: la carta di presentazione, fronte e retro -->
+    <div class="modal fade" id="carta" tabindex="-1" aria-label="Carta di presentazione" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content biglietto">
+                <button type="button" class="btn-close btn-close-white chiudi" data-bs-dismiss="modal"
+                    aria-label="Chiudi"></button>
 
-    <div class="overlay" id="overlay">
-        <div class="modal">
-            <button type="button" class="chiudi" id="chiudiModale" aria-label="Chiudi"><i
-                    class="fa-solid fa-xmark"></i></button>
-            <h3>Scrivimi</h3>
-            <form action="grazie.html" method="get" id="lab">
-                <label for="nome">Nome</label>
-                <input type="text" placeholder="Il tuo nome" id="nome" name="nome" required>
-
-                <label for="email">Email</label>
-                <input type="email" placeholder="la tua email" id="email" name="email" required>
-
-                <label for="motivo">Motivo del contatto</label>
-                <select name="motivo" id="motivo">
-                    <option value="PL">Proposta di lavoro</option>
-                    <option value="RI">Richiesta di informazioni</option>
-                    <option value="C">Collaborazione</option>
-                </select>
-
-                <label for="respond">Quando preferisci la risposta?</label>
-                <input type="date" name="respond" id="respond">
-
-                <label for="mess">Messaggio</label>
-                <textarea placeholder="Scrivi qui il tuo messaggio..." name="mess" id="mess"></textarea>
-
-                <div class="check">
-                    <input type="checkbox" name="box" id="box">
-                    <label for="box">Accetto di essere ricontattato all'indirizzo indicato</label>
+                <div class="faccia" id="fronte">
+                    <img src="./Progetto assets/foto-profilo.jpg" alt="">
+                    <h2>Kledjan Lleshi</h2>
+                    <p>Sviluppatore Frontend in formazione</p>
+                    <p><i class="fa-solid fa-location-dot me-1"></i> Toscana</p>
                 </div>
 
-                <button type="submit" id="sendForm"><i class="fa-solid fa-paper-plane"></i> Invia</button>
-            </form>
+                <div class="faccia d-none" id="retro">
+                    <dl>
+                        <dt>Nome</dt>
+                        <dd>Kledjan, con la J che suona come una I</dd>
+                        <dt>Oggi</dt>
+                        <dd>Studente Full Stack, Epicode 2026</dd>
+                        <dt>Prima</dt>
+                        <dd>Elettrotecnica, poi libero professionista</dd>
+                        <dt>Lingue</dt>
+                        <dd>Italiano madrelingua, Inglese B2, Albanese C1</dd>
+                        <dt>In squadra</dt>
+                        <dd>Mi trovo bene a lavorare con gli altri</dd>
+                        <dt>Cerco</dt>
+                        <dd>Un primo ruolo da sviluppatore Frontend</dd>
+                    </dl>
+                    <p class="mb-3">
+                        <a href="https://github.com/Kledjan00" target="_blank" rel="noreferrer">GitHub</a>
+                        <a class="ms-3" href="https://www.instagram.com/kledjanlleshii" target="_blank"
+                            rel="noreferrer">Instagram</a>
+                    </p>
+                </div>
+
+                <button type="button" class="btn btn-oro" id="gira">
+                    <i class="fa-solid fa-rotate me-1"></i> Gira la carta
+                </button>
+            </div>
         </div>
     </div>
 
+    <!-- MODALE: i dettagli di un progetto, riempita dal JavaScript -->
+    <div class="modal fade" id="dettagli" tabindex="-1" aria-labelledby="titolo-dettagli" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titolo-dettagli"></h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+                </div>
+                <div class="modal-body" id="corpo-dettagli"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE: il form dei contatti -->
+    <div class="modal fade" id="scrivimi" tabindex="-1" aria-labelledby="titolo-scrivimi" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titolo-scrivimi">Scrivimi</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="modulo">
+                        <label class="form-label" for="nome">Nome</label>
+                        <input class="form-control mb-3" type="text" id="nome" placeholder="Il tuo nome" required>
+
+                        <label class="form-label" for="email">Email</label>
+                        <input class="form-control mb-3" type="email" id="email" placeholder="nome@esempio.it" required>
+
+                        <label class="form-label" for="motivo">Motivo del contatto</label>
+                        <select class="form-select mb-3" id="motivo">
+                            <option>Proposta di lavoro</option>
+                            <option>Richiesta di informazioni</option>
+                            <option>Collaborazione</option>
+                        </select>
+
+                        <label class="form-label" for="quando">Quando preferisci la risposta?</label>
+                        <input class="form-control mb-3" type="date" id="quando">
+
+                        <label class="form-label" for="messaggio">Messaggio</label>
+                        <textarea class="form-control mb-3" id="messaggio" rows="4" required></textarea>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="consenso" required>
+                            <label class="form-check-label" for="consenso">Accetto di essere ricontattato
+                                all'indirizzo indicato</label>
+                        </div>
+
+                        <div class="alert alert-warning d-none" id="avviso" role="alert"></div>
+
+                        <button type="submit" class="btn btn-oro w-100">
+                            <i class="fa-solid fa-paper-plane me-1"></i> Prepara l'email
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./Progetto assets/Progetto.js"></script>
 </body>
 

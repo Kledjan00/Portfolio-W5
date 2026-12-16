@@ -1,23 +1,668 @@
-   /*
-   Le regole qui sotto valgono per il telefono.
-   Quello che cambia sugli schermi più grandi è in fondo
-   */
-
-
-/* ---- FONT ---- */
-
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:ital,wght@0,400;0,600;1,400&display=swap');
-
-
-/* Larghezza e altezza comprendono anche padding e bordo */
-* {
-    box-sizing: border-box;
+/*Prima il tema chiaro, sotto quello scuro. */
+:root {
+    --carta: #ffffff;
+    --blu: #1f3d7a;
+    --tenue: #51607f;
+    --oro: #f2b632;
+    --linea: #dbe2f0;
+    --fascia: #e8eef9;
 }
 
-/* Se nel sistema è attivo "riduci movimento" animazioni e transizioni si spengono
-   !important così niente lo sovrascrive */
+[data-bs-theme="light"] {
+    --bs-body-bg: #f4f7fc;
+    --bs-body-color: #14213d;
+    --bs-link-color-rgb: 31, 61, 122;
+    --bs-link-hover-color-rgb: 20, 33, 61;
+}
+
+[data-bs-theme="dark"] {
+    --carta: #141f40;
+    --blu: #a9c0ff;
+    --tenue: #a9b6d6;
+    --linea: #28365f;
+    --fascia: #0f1833;
+    --bs-body-bg: #0b1226;
+    --bs-body-color: #eef2fc;
+    --bs-link-color-rgb: 169, 192, 255;
+    --bs-link-hover-color-rgb: 242, 182, 50;
+}
+
+body {
+    font-family: 'Figtree', Arial, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+.navbar-brand {
+    font-family: 'Bricolage Grotesque', Arial, sans-serif;
+    font-weight: 800;
+}
+
+
+/* ---- BARRA IN ALTO ---- */
+.barra {
+    background-color: var(--carta);
+    border-bottom: 1px solid var(--linea);
+}
+
+.navbar-brand {
+    color: var(--blu);
+}
+
+/* L'interruttore: una levetta con la pallina che scorre */
+.interruttore {
+    position: relative;
+    display: inline-block;
+    width: 62px;
+    height: 32px;
+    border: 2px solid var(--linea);
+    border-radius: 30px;
+    background-color: var(--fascia);
+}
+
+.pallina {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 50%;
+    background-color: var(--oro);
+    color: #14213d;
+    font-size: 12px;
+    transition: transform 250ms ease;
+}
+
+.pallina .fa-moon,
+[data-bs-theme="dark"] .pallina .fa-sun {
+    display: none;
+}
+
+[data-bs-theme="dark"] .pallina {
+    transform: translateX(30px);
+}
+
+[data-bs-theme="dark"] .pallina .fa-moon {
+    display: inline-block;
+}
+
+
+/* ---- COPERTINA ---- */
+.copertina {
+    position: relative;
+    background-image: url("sfondo1.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 96px 0;
+    color: white;
+}
+
+/* velo blu sopra la foto, per leggere il testo */
+.copertina::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(11, 20, 48, 0.62);
+    transition: background-color 300ms ease;
+}
+
+[data-bs-theme="dark"] .copertina::before {
+    background-color: rgba(5, 9, 24, 0.8);
+}
+
+.copertina .container {
+    position: relative;
+}
+
+.copertina h1 {
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.attacco {
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    max-width: 34ch;
+}
+
+.pronuncia {
+    color: #ffd98a;
+    margin-bottom: 28px;
+}
+
+/* La mia foto: un cerchio che col mouse si allarga e diventa la foto intera */
+.ritratto {
+    position: relative;
+    z-index: 5;
+    display: inline-block;
+    width: 260px;
+    height: 260px;
+}
+
+.cornice {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+    border: 6px solid var(--oro);
+    border-radius: 50%;
+    transition: width 0.8s ease, height 0.8s ease, border-radius 0.8s ease, box-shadow 0.8s ease;
+}
+
+/* nel cerchio ingrandisco e sposto la foto per inquadrare il viso */
+.cornice img {
+    position: absolute;
+    top: -43.1%;
+    left: -25%;
+    width: 153.5%;
+    max-width: none;
+    transition: top 0.8s ease, left 0.8s ease, width 0.8s ease;
+}
+
+.ritratto:hover .cornice {
+    width: 125%;
+    height: 154%;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.ritratto:hover .cornice img {
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+
+/* ---- SEZIONI ---- */
+.sezione {
+    padding: 72px 0;
+}
+
+.alternata {
+    background-color: var(--fascia);
+}
+
+h2 {
+    color: var(--blu);
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    margin-bottom: 18px;
+}
+
+main h1 {
+    color: var(--blu);
+}
+
+.guida {
+    color: var(--tenue);
+    max-width: 60ch;
+    margin-bottom: 28px;
+}
+
+.stretto {
+    max-width: 760px;
+}
+
+.riquadro {
+    background-color: var(--carta);
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    padding: 26px;
+}
+
+.riquadro h3 {
+    font-size: 1.3rem;
+}
+
+.icona {
+    font-size: 1.8rem;
+    color: var(--oro);
+    margin-bottom: 14px;
+}
+
+
+/* ---- LINGUE ---- */
+.lingua {
+    margin: 14px 0 6px;
+}
+
+.livelli {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.livelli li {
+    display: inline-block;
+    width: 14%;
+    margin-right: 1%;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--tenue);
+    border-top: 8px solid var(--linea);
+    padding-top: 4px;
+}
+
+.livelli .pieno {
+    border-top-color: var(--oro);
+    color: var(--bs-body-color);
+}
+
+
+/* ---- COMPETENZE: si sollevano piano ---- */
+#competenze .riquadro {
+    transition: transform 0.7s ease, box-shadow 0.7s ease, border-color 0.7s ease;
+}
+
+#competenze .riquadro:hover {
+    transform: translateY(-12px);
+    border-color: var(--oro);
+    box-shadow: 0 18px 28px rgba(8, 16, 40, 0.18);
+}
+
+#competenze .etichette li {
+    transition: transform 0.5s ease, background-color 0.5s ease, color 0.5s ease;
+}
+
+#competenze .etichette li:hover {
+    transform: translateY(-4px);
+    background-color: var(--oro);
+    color: #14213d;
+}
+
+
+/* ---- ETICHETTE ---- */
+.etichette {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.etichette li {
+    display: inline-block;
+    font-size: 0.85rem;
+    padding: 2px 11px;
+    margin: 0 4px 8px 0;
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+}
+
+.studio {
+    color: var(--blu);
+    font-weight: 600;
+}
+
+
+/* ---- BOTTONI ---- */
+.btn-oro {
+    --bs-btn-bg: #f2b632;
+    --bs-btn-border-color: #f2b632;
+    --bs-btn-color: #14213d;
+    --bs-btn-hover-bg: #ffcb52;
+    --bs-btn-hover-border-color: #ffcb52;
+    --bs-btn-hover-color: #14213d;
+    --bs-btn-active-bg: #dea322;
+    --bs-btn-active-border-color: #dea322;
+    --bs-btn-active-color: #14213d;
+    font-weight: 600;
+}
+
+.btn-contorno {
+    --bs-btn-color: var(--blu);
+    --bs-btn-border-color: var(--blu);
+    --bs-btn-hover-bg: var(--blu);
+    --bs-btn-hover-border-color: var(--blu);
+    --bs-btn-hover-color: var(--carta);
+    --bs-btn-active-bg: var(--blu);
+    --bs-btn-active-color: var(--carta);
+    font-weight: 600;
+}
+
+
+/* ---- FILTRI E NUMERI DELLE SETTIMANE ---- */
+.filtro {
+    display: inline-block;
+    background: none;
+    color: var(--bs-body-color);
+    border: 1px solid var(--linea);
+    border-radius: 20px;
+    padding: 5px 15px;
+    margin: 0 4px 8px 0;
+    font-size: 0.95rem;
+}
+
+.filtro.attivo {
+    background-color: var(--blu);
+    border-color: var(--blu);
+    color: var(--carta);
+}
+
+.settimane {
+    margin: 10px 0 4px;
+}
+
+.settimane button {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    line-height: 32px;
+    margin: 0 6px 8px 0;
+    padding: 0;
+    text-align: center;
+    color: var(--blu);
+    font-weight: 600;
+    border: 1px solid var(--linea);
+    border-radius: 50%;
+    background-color: var(--carta);
+}
+
+.settimane button:hover {
+    background-color: var(--oro);
+    color: #14213d;
+}
+
+
+/* ---- LA STRISCIA DEI PROGETTI ---- */
+/* un nastro di schede su una riga sola che scorre da solo */
+.striscia {
+    overflow: hidden;
+    padding: 16px 0 36px;
+    margin-bottom: 8px;
+}
+
+.nastro {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scorri 70s linear infinite; /* la durata vera la mette il JavaScript */
+}
+
+/* col mouse sopra si ferma, così scelgo con calma */
+.striscia:hover .nastro,
+.nastro.fermo {
+    animation-play-state: paused;
+}
+
+/* -50% è l'inizio della seconda copia */
+@keyframes scorri {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.scheda {
+    display: inline-block;
+    vertical-align: top;
+    white-space: normal; /* dentro la scheda il testo va a capo */
+    width: 370px;
+    margin-right: 20px; /* anche sull'ultima, serve per il -50% */
+    background-color: var(--carta);
+    border: 1px solid var(--linea);
+    border-radius: 16px;
+    transition: transform 0.7s ease, box-shadow 0.7s ease, border-color 0.7s ease;
+}
+
+.scheda:hover {
+    transform: translateY(-12px);
+    border-color: var(--oro);
+    box-shadow: 0 18px 28px rgba(8, 16, 40, 0.22);
+}
+
+.anteprima {
+    display: block;
+    width: 100%;
+    border-radius: 15px 15px 0 0;
+}
+
+div.anteprima {
+    text-align: center;
+    padding: 64px 10px 63px;
+    font-family: 'Bricolage Grotesque', Arial, sans-serif;
+    font-size: 1.6rem;
+    color: white;
+    background-color: #1f3d7a;
+}
+
+div.anteprima i {
+    display: block;
+    font-size: 2.4rem;
+    color: var(--oro);
+    margin-bottom: 8px;
+}
+
+.scheda-testo {
+    padding: 18px 20px 20px;
+}
+
+.scheda h3 {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+}
+
+.quando {
+    color: var(--tenue);
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+/* stessa altezza per tutte, così i bottoni sono allineati */
+.scheda .descrizione {
+    min-height: 5rem;
+}
+
+.scheda .etichette {
+    min-height: 4.4rem;
+}
+
+.senza-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--tenue);
+}
+
+
+/* ---- PERCORSO: il filo con le lampadine ---- */
+.filo {
+    list-style: none;
+    margin: 0 0 0 10px;
+    padding: 0;
+    border-left: 3px solid var(--oro);
+}
+
+.filo li {
+    position: relative;
+    padding: 0 0 28px 28px;
+}
+
+.filo li::before {
+    content: '';
+    position: absolute;
+    left: -11px;
+    top: 4px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    border: 3px solid var(--oro);
+    background-color: var(--carta);
+}
+
+.filo li.acceso::before {
+    background-color: var(--oro);
+    animation: luce 2s ease-in-out infinite alternate;
+}
+
+@keyframes luce {
+    from {
+        box-shadow: 0 0 0 0 rgba(242, 182, 50, 0.5);
+    }
+
+    to {
+        box-shadow: 0 0 16px 6px rgba(242, 182, 50, 0.5);
+    }
+}
+
+.filo h3 {
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+}
+
+.filo p {
+    color: var(--tenue);
+    margin: 0;
+}
+
+.accordion {
+    --bs-accordion-bg: var(--carta);
+    --bs-accordion-border-color: var(--linea);
+}
+
+
+/* ---- CONTATTI E FOOTER ---- */
+.contatto {
+    border-top: 6px solid var(--oro);
+}
+
+.contatto h2 {
+    margin-bottom: 6px;
+}
+
+.fondo {
+    background-color: #0b1430;
+    color: #cfd8f0;
+    text-align: center;
+    padding: 30px 0 14px;
+    font-size: 0.95rem;
+}
+
+.fondo a {
+    display: inline-block;
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    margin: 0 6px 14px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    /* la curva va un po' oltre e torna indietro: un piccolo rimbalzo */
+    transition: transform 0.8s cubic-bezier(0.25, 1.6, 0.4, 1), background-color 0.8s ease, color 0.8s ease;
+}
+
+.fondo a:hover {
+    transform: translateY(-9px) scale(1.15);
+    background-color: var(--oro);
+    color: #14213d;
+}
+
+
+/* ---- LA CARTA DI PRESENTAZIONE ---- */
+.biglietto {
+    background-color: #14285c;
+    color: white;
+    border: 2px solid var(--oro);
+    border-radius: 20px;
+    padding: 34px 28px 28px;
+    text-align: center;
+}
+
+.biglietto h2 {
+    color: white;
+}
+
+.biglietto a {
+    color: #ffd98a;
+}
+
+.chiudi {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+}
+
+.faccia {
+    min-height: 340px;
+    animation: giro 350ms ease-out;
+}
+
+/* si allarga da zero, come una carta che si gira */
+@keyframes giro {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.faccia img {
+    width: 170px;
+    border-radius: 50%;
+    border: 4px solid var(--oro);
+    margin-bottom: 20px;
+}
+
+.faccia dl {
+    text-align: left;
+}
+
+.faccia dt {
+    color: #ffd98a;
+    font-size: 0.85rem;
+}
+
+.faccia dd {
+    margin-bottom: 8px;
+}
+
+
+/* ---- TELEFONO ---- */
+@media (max-width: 767px) {
+    .copertina {
+        padding: 56px 0;
+        text-align: center;
+    }
+
+    .attacco {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ritratto {
+        width: 180px;
+        height: 180px;
+    }
+
+    .scheda {
+        width: 290px;
+    }
+
+    .sezione {
+        padding: 48px 0;
+    }
+}
+
+/* chi ha chiesto meno movimento non vede animazioni: la striscia si scorre a mano */
 @media (prefers-reduced-motion: reduce) {
+
+    .striscia {
+        overflow-x: auto;
+    }
+
+    .nastro {
+        animation: none;
+    }
 
     *,
     *::before,
@@ -25,704 +670,5 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-    }
-}
-
-/* Toglie il margine bianco che il browser mette intorno alla pagina */
-body {
-    margin: 0;
-}
-
-/* .corpo è la classe del body (font, sfondo e colore del testo di tutta la pagina) */
-.corpo {
-    font-family: 'Inter', Arial, sans-serif;
-    background-color: #f4f1ec;
-    color: #2b2b2b;
-    line-height: 1.6;
-    font-size: 15px;
-}
-
-/* Font dei titoli */
-h1,
-h2,
-h3 {
-    font-family: 'Playfair Display', Georgia, serif;
-}
-
-/* Un'immagine non più larga del suo contenitore */
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-
-/* --- HEADER --- */
-
-/* Fascia in alto con la foto di sfondo*/
-.image {
-    background-image: url("sfondo1.jpg");
-    background-size: cover;
-    background-position: center;
-    min-height: 260px;
-    padding: 30px 16px 20px;
-    text-align: center;
-    border-bottom: 2px solid hsl(45, 90%, 60%);
-}
-
-.image h1 {
-    color: white;
-    font-size: clamp(1.8rem, 6vw, 3rem);
-    margin: 0;
-    font-weight: 900;
-    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
-}
-
-/* Sottotitolo sotto il nome */
-.stud {
-    color: #f0e7c8;
-    font-style: italic;
-
-}
-
-/* La ul è flex quindi li sta in riga*/
-.image ul {
-    display: flex;
-    flex-wrap: wrap; /*vanno a capo quando non c'è spazio*/
-    justify-content: center;
-    gap: 6px; /*spazio tra i link */
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-/* Ogni link del menu (chi sono, competenze, esperienze ect..) */
-.image a {
-    display: block;
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    color: white;
-    text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-/* Link del menu quando ci passi sopra con il mouse*/
-.image a:hover {
-    background-color: hsl(45, 90%, 60%);
-    border-color: hsl(45, 90%, 60%);
-    color: black;
-}
-
-
-/* --- MAIN E RIQUADRI DELLE SEZIONI --- */
-
-/* Contenitore largo al massimo 920px e centrato.
-   position: relative da 768px il main sale di 24px sopra l'header (guarda in fondo)
-   così grazie a postion viene disegnato sopra l'header e non sotto */
-.schermo {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 16px 16px 40px;
-    position: relative;
-}
-
-/* Una classe per ogni sezione della home e
-gli article di progetti.html*/
-.presentazione,
-.compet,
-.exp,
-.project,
-.cont,
-.ricet,
-.card {
-    background-color: white;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-    margin-bottom: 24px;
-    padding: 16px;
-    border-radius: 10px;
-    border: 1px solid #e6e0d3;
-}
-
-/*Titoli delle sezioni */
-h2 {
-    color: hsl(220, 60%, 25%);
-    margin-top: 0;
-}
-
-/* Il simbolo oro prima di h2*/
-h2::before {
-    content: '\2756';
-    color: hsl(45, 90%, 50%);
-    font-size: 0.6em;
-    margin-right: 10px;
-    vertical-align: middle;
-}
-
-/* Link 'Torna in cima'*/
-nav a {
-    color: #1F3D7A;
-    font-size: 13px;
-}
-
-
-/* -- CHI SONO -- */
-.chi {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-}
-
-/* La foto tonda*/
-.foto {
-    flex-shrink: 0; /* la foto non si stringe quando manca spazio */
-    width: 150px;
-    height: 150px;
-    background-image: url("kledi.jpg");
-    background-size: cover;
-    background-position: center;
-    border: 5px solid hsl(45, 90%, 60%);
-    border-radius: 50%;
-}
-
-/* Primo p> di Chi sono*/
-.presentazione p:first-of-type {
-    color: #1F3D7A;
-}
-
-/* La "M" grande all'inizio del p> */
-.presentazione p:first-of-type::first-letter {
-    font-family: 'Playfair Display', serif;
-    font-weight: 900;
-    font-size: 3em;
-    float: left;
-    line-height: 1;
-    margin-right: 6px;
-    color: hsl(220, 60%, 30%);
-}
-
-
-/* ---- COMPETENZE ---- */
-.pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 0 0 16px;
-    padding: 0;
-    list-style: none;
-}
-
-/* Ogni pillola, forma e colori sono qui */
-.pill {
-    padding: 6px 16px;
-    font-size: 14px;
-    font-weight: 600;
-    color: hsl(220, 60%, 25%);
-    background-color: #f9f5ea;
-    border: 1px solid hsl(45, 90%, 50%);
-    border-radius: 20px;
-}
-
-
-/* --- ESPERIENZE --- */
-/* Se la tabella è più larga dello schermo, scorre di lato solo lei*/
-.table-wrapper {
-    overflow-x: auto;
-}
-
-/* La tabella. Sotto i 480px non si stringe più*/
-.tab {
-    width: 100%;
-    min-width: 480px;
-    border-collapse: collapse;
-    text-align: left;
-}
-
-/* Scritta in corsivo sopra la tabella */
-.tab caption {
-    text-align: left;
-    font-style: italic;
-    color: hsl(220, 30%, 40%);
-    margin-bottom: 8px;
-}
-
-/* Tutte le celle */
-.tab th,
-.tab td {
-    border-bottom: 1px solid #ece6d8;
-    padding: 12px;
-    vertical-align: top;
-}
-
-/* Le intestazioni */
-.tab th {
-    background-color: #f9f5ea;
-    color: hsl(220, 60%, 25%);
-    font-size: 13px;
-}
-
-
-/* ---- PROGETTI ---- */
-/*contenitore flex delle tre card*/
-.griglia {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 16px;
-}
-
-/* Ogni card dei progetti*/
-.dolce {
-    flex: 1 1 260px; /*cresce per riempire la riga e si stringe se serve*/
-    background-color: #f9f5ea;
-    border-left: 4px solid hsl(220, 60%, 30%);
-    border-radius: 5px;
-    padding: 14px 18px;
-    margin-bottom: 14px;
-}
-
-/* La seconda card della home */
-.card {
-    background-color: white;
-    border: 1px solid #e6e0d3;
-}
-
-/* Titoli delle card */
-.dolce h3 {
-    margin: 0 0 6px;
-    font-size: 1.05rem;
-    color: hsl(220, 30%, 25%);
-}
-
-/* Testo delle card */
-.dolce p {
-    margin: 0 0 8px;
-}
-
-/* Link 'Vedi su GitHub' e 'Repository su GitHub'*/
-.dolce a,
-.repo {
-    color: hsl(220, 60%, 30%);
-    font-weight: 600;
-    text-decoration: none;
-    font-size: 13px;
-    border-bottom: 2px solid transparent;
-}
-
-/* Gli stessi link sopra con il mouse */
-.dolce a:hover,
-.repo:hover {
-    color: hsl(220, 60%, 45%);
-    border-bottom: 2px solid hsl(45, 90%, 50%);
-}
-
-/* Etichetta rossa 'NEW'*/
-.new {
-    background: #d62828;
-    color: white;
-    font-family: 'Inter', sans-serif;
-    font-size: 9px;
-    padding: 2px 6px;
-    border-radius: 3px;
-    vertical-align: middle;
-}
-
-/* Link 'Tutti i progetti in dettaglio' */
-.tutti {
-    text-align: right;
-}
-
-.tutti a {
-    font-weight: 600;
-    text-decoration: none;
-    color: hsl(220, 60%, 30%);
-    border-bottom: 2px solid hsl(45, 90%, 50%);
-}
-
-.tutti a:hover {
-    color: hsl(220, 60%, 45%);
-}
-
-/* progetti.html, titoli degli article */
-.ricet h2,
-.card h2 {
-    font-size: 1.6rem;
-}
-
-
-/* ---- FORM (DENTRO LA MODALE) ---- */
-
-/* Le etichette sopra ogni campo */
-label {
-    display: block;
-    color: #1F3D7A;
-    font-weight: 600;
-    font-size: 13px;
-    margin-top: 14px;
-    margin-bottom: 4px;
-}
-
-/* Tutti i campi del form */
-input,
-select,
-textarea {
-    display: block;
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 16px;
-    width: 100%;
-    padding: 9px 12px;
-    background: #fbf8f1;
-    border: 1px solid #d6cfbf;
-    border-radius: 4px;
-}
-
-/* Il campo in cui scrivi */
-input:focus,
-select:focus,
-textarea:focus {
-    background: white;
-    border-color: hsl(220, 60%, 30%);
-    outline: none;
-}
-
-/* Testo grigio dentro i campi*/
-::placeholder {
-    color: #a39b87;
-}
-
-/* Il campo Messaggio */
-textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-/* Riga della checkbox */
-.check {
-    margin-top: 14px;
-}
-
-/* La casella */
-.check input {
-    display: inline-block;
-    width: auto;
-    margin-right: 6px;
-}
-
-/* Il testo accanto alla casella */
-.check label {
-    display: inline;
-    margin: 0;
-    font-weight: 400;
-    color: #2b2b2b;
-}
-
-
-/* ---- BOTTONI E RIEPILOGO ---- */
-
-/* Stesso stile blu per due bottoni
-   #apriModale: 'Scrivimi' nella sezione Contatti che apre la modale
-   #sendForm: 'Invia' in fondo al form */
-#sendForm,
-#apriModale {
-    display: block;
-    margin-top: 16px;
-    background-color: hsl(220, 60%, 30%);
-    color: white;
-    border: none;
-    padding: 10px 22px;
-    border-radius: 4px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* I due bottoni al passaggio del mouse */
-#sendForm:hover,
-#apriModale:hover {
-    background-color: hsl(220, 60%, 45%);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-}
-
-/* Solo 'Invia' */
-#sendForm {
-    width: 100%;
-}
-
-/* Riquadro sotto 'Scrivimi' con i dati inviati dal form
-   Parte nascosto display: none che poi lo mostra il js dopo l'invio */
-#riepilogo {
-    display: none;
-    margin-top: 16px;
-    padding: 14px 18px;
-    background-color: #f9f5ea;
-    border-left: 4px solid hsl(45, 90%, 50%);
-    border-radius: 5px;
-}
-
-
-/* ---- MODALE E BOTTONE ---- */
-
-/* Strato scuro che copre tutta la finestra */
-.overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 1000; /*sta sopra a tutto il resto della pagina*/
-}
-
-/* La finestra bianca con il form, al centro dell'overlay */
-.modal {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 92%;
-    padding: 24px 16px 16px;
-    background-color: white;
-    border-radius: 10px;
-}
-
-/* Il titolo 'Scrivimi' della modale */
-.modal h3 {
-    margin: 0;
-    color: hsl(220, 60%, 25%);
-}
-
-/* La X per chiudere*/
-.chiudi {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    font-size: 20px;
-    color: hsl(220, 60%, 25%);
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-/* Il bottone tondo oro con la freccia */
-.torna-su {
-    position: fixed;
-    bottom: 20px;
-    right: 16px;
-    width: 44px;
-    height: 44px;
-    line-height: 44px;
-    text-align: center;
-    border-radius: 50%;
-    background-color: hsl(45, 90%, 60%);
-    color: hsl(220, 60%, 20%);
-}
-
-
-/* ---- FOOTER ---- */
-
-/* La fascia blu scura */
-footer {
-    background-color: hsl(220, 40%, 15%);
-    text-align: center;
-    padding: 28px 16px;
-}
-
-/* La riga con le quattro icone */
-.social {
-    text-align: center;
-    margin-bottom: 14px;
-}
-
-/* Ogni icona dentro un cerchio */
-.social a {
-    display: inline-block;
-    width: 40px;
-    height: 40px;
-    line-height: 40px;
-    margin: 0 6px;
-    text-align: center;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
-}
-
-/* Il cerchio diventa oro al passaggio del mouse */
-.social a:hover {
-    color: hsl(220, 60%, 20%);
-    background: hsl(45, 90%, 60%);
-}
-
-/* La scritta del copyright */
-.fondo {
-    color: #cfd5e2;
-    font-size: 13px;
-    margin: 0;
-}
-
-
-/* ---- ANIMAZIONI E TRANSIZIONI ---- */
-
-/* Il nome e il sottotitolo salgono dal basso e compaiono quando si apre la pagina */
-@keyframes entrata {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.image h1 {
-    animation: entrata 800ms ease-out both; /*both: invisibile prima di partire e visibile alla fine*/
-}
-
-/* Il sottotitolo parte 300ms dopo il nome */
-.stud {
-    animation: entrata 800ms ease-out 300ms both;
-}
-
-
-/* Il menu cambia colore piano piano e non di colpo.
-   La transition va qui e non su :hover così è graduale anche quando esco col mouse */
-.image a {
-    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
-}
-
-/* Link 'Vedi su GitHub', 'Repository su GitHub' e 'Tutti i progetti' */
-.dolce a,
-.repo,
-.tutti a {
-    transition: color 200ms ease, border-color 200ms ease;
-}
-
-/* I bottoni 'Scrivimi' e 'Invia' */
-#sendForm,
-#apriModale {
-    transition: background-color 200ms ease, box-shadow 200ms ease;
-}
-
-/* Le icone social e il bottone oro con la freccia */
-.social a,
-.torna-su {
-    transition: background-color 200ms ease, color 200ms ease, transform 200ms ease-out;
-}
-
-/* Salgono di 3px al passaggio del mouse */
-.social a:hover,
-.torna-su:hover {
-    transform: translateY(-3px);
-}
-
-
-/* Le card dei progetti */
-.dolce {
-    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
-}
-
-/* La card sale di 4px e l'ombra si allarga, sembra un piccolo effetto 3D */
-.dolce:hover {
-    transform: translateY(-4px); /*non sposta le card vicine*/
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-}
-
-/* Le pillole delle competenze */
-.pill {
-    transition: transform 200ms ease-out, background-color 200ms ease;
-}
-
-/* Diventano un po' più grandi al passaggio del mouse */
-.pill:hover {
-    transform: scale(1.05); /*1.05 = 105%*/
-    background-color: hsl(45, 90%, 88%);
-}
-
-/* L'etichetta 'NEW' pulsa: normale, più grande del 10%, di nuovo normale */
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.1);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-}
-
-.new {
-    display: inline-block; /*sullo span inline transform non funziona*/
-    animation: pulse 1.5s ease-in-out infinite; /*infinite = si ripete sempre*/
-}
-
-/* Il bordo della foto passa piano piano dall'oro al blu */
-@keyframes bordo-foto {
-    0% {
-        border-color: hsl(45, 90%, 60%);
-    }
-
-    100% {
-        border-color: hsl(220, 60%, 45%);
-    }
-}
-
-.foto {
-    animation: bordo-foto 3s ease-in-out infinite alternate; /*alternate: va e torna (oro, blu, oro...)*/
-}
-
-
-/* ---- MEDIA QUERY ---- */
-
-/* Da 576px (telefoni grandi) */
-@media (min-width: 576px) {
-
-    /* La modale passa da 92% a 80% */
-    .modal {
-        width: 80%;
-    }
-}
-
-/* tablet e computer */
-@media (min-width: 768px) {
-
-    /* Header più alto */
-    .image {
-        padding: 60px 20px 40px;
-    }
-
-    /* Il main sale di 24px e copre la parte bassa dell'header */
-    .schermo {
-        margin: -24px auto 0;
-        padding: 0 16px 40px;
-    }
-
-    /* Riquadri delle sezioni con più spazio vuoto su mobile 16px */
-    .presentazione,
-    .compet,
-    .exp,
-    .project,
-    .cont,
-    .ricet,
-    .card {
-        padding: 32px;
-    }
-
-    /* Chi sono con foto a sinistra e testo a destra*/
-    .chi {
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 24px;
-    }
-
-    /* La modale ha una larghezza fissa */
-    .modal {
-        width: 600px;
-        padding: 32px;
-    }
-
-    /* Il bottone Invia è largo la metà del form */
-    #sendForm {
-        width: 50%;
     }
 }
